@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Parameters",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ first : Fin 7,\n    let t := first.val+1\n    let n := soltesGeneratedN t\n    let k := soltesGeneratedK t\n    let r := soltesGeneratedR t\n    let table : List ℕ := [5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960]\n    doubledWiener (bouquet (k := k) (n := n) (r := r)) = 2 * table.getD first.val 0 ∧\n    ∃ b : Fin n, b.val = soltesGeneratedB t ∧\n      ∀ removed : Finset (Fin k),\n        (bouquetAfter (r := r) b removed).Connected ∧\n        doubledWiener (bouquetAfter (r := r) b removed) = 2 * table.getD first.val 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fcac372b72275fc3d30229a1afbba1f79e53dd60",
+  "reading": {
+    "en": {
+      "contribution": "These values record the finite computation at every listed size.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "These values record the finite computation at every listed size.",
+      "statement": "For $t=1,2,3,4,5,6,7$, the Wiener indices before deletion and throughout the deletion sequences are respectively $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$.",
+      "title": "Exact numerical Wiener indices for the first seven cycle constructions"
+    },
+    "zh": {
+      "contribution": "这些数值记录原文给定七个规模的有限计算。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "这些数值记录原文给定七个规模的有限计算。",
+      "statement": "对 $t=1,2,3,4,5,6,7$，原图与逐步删点各阶段的维纳指数依次为 $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$。",
+      "title": "前七个共根圈构造的确切维纳指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C68-RootedCycleWienerIndexFirstSevenConstructions",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "For $t=1,2,3,4,5,6,7$, the Wiener indices before deletion and throughout the deletion sequences are respectively $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$.",
+      "correspondence": "These values record the finite computation at every listed size.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-qQ80JRWR5zqjfAsGc-9Lt443vmEnOaCHvmNFigdPiBo",
+      "scope": "Page 5, Section 6, Table 1",
+      "source_statement": "Parameters"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-fcac372b72275fc3d30229a1afbba1f79e53dd60",
+    "reviewer": "site-review-qQ80JRWR5zqjfAsGc-9Lt443vmEnOaCHvmNFigdPiBo",
+    "source_sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d",
+    "target_digest": "d3bcb0ea6c08d481d478d8f4de82030af8d1834409c1da7bc21c5b024e709980"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 5, Section 6, Table 1",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "fcac372b72275fc3d30229a1afbba1f79e53dd60",
+    "sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d"
+  },
+  "source_digest": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d",
+  "sources": {
+    "README.md": {
+      "sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef soltesGeneratedN (t : ℕ) : ℕ := 18 * t^2\n\ndef soltesGeneratedK (t : ℕ) : ℕ := 3 * t^2 - 1\n\ndef soltesGeneratedR (t : ℕ) : ℕ := 6 * t^2\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\nabbrev BouquetVertex (k n r : ℕ) :=\n  Option ((Fin k × Fin (n-1)) ⊕ Fin r)\n\ndef bouquetAt {k n r : ℕ} (branch : Fin k) (j : Fin n) : BouquetVertex k n r :=\n  if atHub : j.val = 0 then none\n  else some (Sum.inl (branch,⟨j.val-1,by have := j.isLt; omega⟩))\n\ndef bouquet {k n r : ℕ} : SimpleGraph (BouquetVertex k n r) :=\n  SimpleGraph.fromEdgeSet {edge | \n    (∃ (branch : Fin k) (x y : Fin n), (cycleGraph n).Adj x y ∧\n      edge = s(bouquetAt branch x,bouquetAt branch y)) ∨\n    ∃ j : Fin r, edge = s(none,some (Sum.inr j))}\n\ndef soltesGeneratedB (t : ℕ) : ℕ := 9 * t^2 - 3*t\n\ndef bouquetRemoved {k n r : ℕ} (j : Fin n) (branches : Finset (Fin k)) :\n    Finset (BouquetVertex k n r) :=\n  branches.image (fun branch => bouquetAt branch j)\n\ndef bouquetAfter {k n r : ℕ} (j : Fin n) (branches : Finset (Fin k)) :\n    SimpleGraph {v : BouquetVertex k n r // v ∉ bouquetRemoved j branches} :=\n  bouquet.induce {v | v ∉ bouquetRemoved j branches}\n\ndef wishpool_target_prop : Prop :=\n  ∀ first : Fin 7,\n    let t := first.val+1\n    let n := soltesGeneratedN t\n    let k := soltesGeneratedK t\n    let r := soltesGeneratedR t\n    let table : List ℕ := [5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960]\n    doubledWiener (bouquet (k := k) (n := n) (r := r)) = 2 * table.getD first.val 0 ∧\n    ∃ b : Fin n, b.val = soltesGeneratedB t ∧\n      ∀ removed : Finset (Fin k),\n        (bouquetAfter (r := r) b removed).Connected ∧\n        doubledWiener (bouquetAfter (r := r) b removed) = 2 * table.getD first.val 0\n",
+    "state": "preparing",
+    "target_digest": "d3bcb0ea6c08d481d478d8f4de82030af8d1834409c1da7bc21c5b024e709980"
+  },
+  "target_id": "proposition"
+}

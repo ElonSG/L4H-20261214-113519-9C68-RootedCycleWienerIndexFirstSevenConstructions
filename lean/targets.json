@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d3bcb0ea6c08d481d478d8f4de82030af8d1834409c1da7bc21c5b024e709980",
-      "source": {
-        "revision": "fcac372b72275fc3d30229a1afbba1f79e53dd60",
-        "path": "README.md",
-        "sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 5, Section 6, Table 1",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "For $t=1,2,3,4,5,6,7$, the Wiener indices before deletion and throughout the deletion sequences are respectively $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$.",
@@ -35,7 +23,43 @@
           "title": "前七个共根圈构造的确切维纳指数",
           "value": "这些数值记录原文给定七个规模的有限计算。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "For $t=1,2,3,4,5,6,7$, the Wiener indices before deletion and throughout the deletion sequences are respectively $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$.",
+          "correspondence": "These values record the finite computation at every listed size.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-qQ80JRWR5zqjfAsGc-9Lt443vmEnOaCHvmNFigdPiBo",
+          "scope": "Page 5, Section 6, Table 1",
+          "source_statement": "Parameters"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "1087610f85c85a13255234339f366097b5005985fcd37502a3464aa804e09d61",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d8a2e499e4230a99c578296b6277ab8fb8f037e26be4bed4d1c3de190c404dc"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-fcac372b72275fc3d30229a1afbba1f79e53dd60",
+        "reviewer": "site-review-qQ80JRWR5zqjfAsGc-9Lt443vmEnOaCHvmNFigdPiBo",
+        "source_sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d",
+        "target_digest": "d3bcb0ea6c08d481d478d8f4de82030af8d1834409c1da7bc21c5b024e709980"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 5, Section 6, Table 1",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "fcac372b72275fc3d30229a1afbba1f79e53dd60",
+        "sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d"
+      },
+      "state": "ready",
+      "target_digest": "d3bcb0ea6c08d481d478d8f4de82030af8d1834409c1da7bc21c5b024e709980"
     }
   }
 }
