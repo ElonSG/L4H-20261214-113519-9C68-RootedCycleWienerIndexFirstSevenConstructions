@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第一行的两个指定点给四种删除子集，最后一行 t 为七，四种和式系数照旧",
+      "clause": "source-claim",
+      "conclusion": "指数表七项按原顺序给出，并要求删除后保持连通和同一个指数",
+      "definitions": "分别从式七重建图，表项是 Wiener 指数，图上量采用双倍距离和",
+      "dependencies": "结合式十的数值表和第五节任意顺序结果；不依赖遍历巨大图的实现",
+      "hypotheses": "统一删除位置是 b。任意已删分支形成有限集，未改变参数定义",
+      "nonvacuity": "独立检查七个表值都等于式九及式十，并直接核算第一行全部删除子集",
+      "quantifiers": "Fin 七对应从一至七的全部行，每行再检查任意删除子集",
+      "scope_and_credit": "第五页表一逐行列出数值。核对任意子集的依据来自第四页的圈交换论证",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d8a2e499e4230a99c578296b6277ab8fb8f037e26be4bed4d1c3de190c404dc",
+  "repository": "lean4human/L4H-20261214-113519-9C68-RootedCycleWienerIndexFirstSevenConstructions",
+  "reviewer_operation": "site-review-qQ80JRWR5zqjfAsGc-9Lt443vmEnOaCHvmNFigdPiBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Fin 七对应从一至七的全部行，每行再检查任意删除子集。分别从式七重建图，表项是 Wiener 指数，图上量采用双倍距离和。统一删除位置是 b。任意已删分支形成有限集，未改变参数定义。指数表七项按原顺序给出，并要求删除后保持连通和同一个指数。第一行的两个指定点给四种删除子集，最后一行 t 为七，四种和式系数照旧。独立检查七个表值都等于式九及式十，并直接核算第一行全部删除子集。结合式十的数值表和第五节任意顺序结果；不依赖遍历巨大图的实现。第五页表一逐行列出数值。核对任意子集的依据来自第四页的圈交换论证",
+  "source_digest": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d",
+  "target_id": "proposition"
+}
