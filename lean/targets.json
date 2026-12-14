@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C68-RootedCycleWienerIndexFirstSevenConstructions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d3bcb0ea6c08d481d478d8f4de82030af8d1834409c1da7bc21c5b024e709980",
+      "source": {
+        "revision": "fcac372b72275fc3d30229a1afbba1f79e53dd60",
+        "path": "README.md",
+        "sha256": "d11ef1696f059401b61d007261bf60d59e9e512a8ab9ea19cefc86a34aafe41d",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 5, Section 6, Table 1",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $t=1,2,3,4,5,6,7$, the Wiener indices before deletion and throughout the deletion sequences are respectively $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$.",
+          "title": "Exact numerical Wiener indices for the first seven cycle constructions",
+          "value": "These values record the finite computation at every listed size."
+        },
+        "zh": {
+          "statement": "对 $t=1,2,3,4,5,6,7$，原图与逐步删点各阶段的维纳指数依次为 $5424,10996440,709866720,13101769824,124200686400,776423164824,3648128058960$。",
+          "title": "前七个共根圈构造的确切维纳指数",
+          "value": "这些数值记录原文给定七个规模的有限计算。"
+        }
+      }
+    }
+  }
 }
